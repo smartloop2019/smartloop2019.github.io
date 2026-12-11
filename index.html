@@ -28,7 +28,7 @@
     <title>Smart Loop</title>
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
     <link href="./dist/output.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@100..900&display=swap" rel="stylesheet">
 </head>
 <body class="page-bg text-default">
     
@@ -38,6 +38,55 @@
         body {
             font-family: 'Inter', sans-serif;
             transition: background-color 0.3s, color 0.3s;
+        }
+        html[dir="rtl"] body {
+            font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+        }
+        html[dir="rtl"] nav.space-x-8 > :not([hidden]) ~ :not([hidden]),
+        html[dir="rtl"] .space-x-6 > :not([hidden]) ~ :not([hidden]) {
+            --tw-space-x-reverse: 1;
+        }
+        .lang-toggle-btn svg {
+            width: 1rem;
+            height: 1rem;
+            flex-shrink: 0;
+        }
+        html[dir="rtl"] ul.ml-5 {
+            margin-left: 0;
+            margin-right: 1.25rem;
+        }
+        html[dir="rtl"] .border-l-4 {
+            border-left-width: 0;
+            border-right-width: 4px;
+        }
+        html[dir="rtl"] footer svg.mr-2 {
+            margin-right: 0;
+            margin-left: 0.5rem;
+        }
+        .lang-toggle-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+            padding: 0.4rem 0.75rem;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            border: 1px solid #d1d5db;
+            color: #1E3A8A;
+            background-color: #f8fafc;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .lang-toggle-btn:hover {
+            background-color: #e2e8f0;
+        }
+        .dark .lang-toggle-btn {
+            border-color: #374151;
+            color: #e5e7eb;
+            background-color: #1f2937;
+        }
+        .dark .lang-toggle-btn:hover {
+            background-color: #374151;
         }
 
         /* Light Mode Defaults */
@@ -148,6 +197,249 @@
             border-radius: 9999px;
             background: rgba(0, 0, 0, 0.5);
         }
+
+        /* Program 1 Dark Mode Contrast Fix */
+        .dark .program1-title {
+            color: #60a5fa;
+        }
+        .dark .program1-badge {
+            color: #93c5fd;
+            background-color: rgba(59, 130, 246, 0.2);
+        }
+
+        /* Clinic Gallery & Thumbnail Strip */
+        .gallery-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        .gallery-strip-box {
+            background-color: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.75rem;
+            padding: 0.625rem;
+        }
+        .dark .gallery-strip-box {
+            background-color: #1f2937;
+            border-color: #374151;
+        }
+        .gallery-meta-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.8125rem;
+        }
+        .gallery-caption-wrap {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            min-width: 0;
+        }
+        .gallery-counter-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.15rem 0.55rem;
+            border-radius: 9999px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            background-color: #1E3A8A;
+            color: #ffffff;
+            flex-shrink: 0;
+        }
+        .dark .gallery-counter-badge {
+            background-color: #14B8A6;
+            color: #0f172a;
+        }
+        .gallery-caption-text {
+            font-weight: 600;
+            color: #334155;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .dark .gallery-caption-text {
+            color: #e2e8f0;
+        }
+        .gallery-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.375rem;
+            flex-shrink: 0;
+        }
+        .gallery-nav-btn {
+            width: 1.75rem;
+            height: 1.75rem;
+            border-radius: 0.5rem;
+            border: 1px solid #cbd5e1;
+            background-color: #ffffff;
+            color: #1e293b;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.2s ease;
+        }
+        .gallery-nav-btn:hover {
+            background-color: #1E3A8A;
+            border-color: #1E3A8A;
+            color: #ffffff;
+        }
+        .dark .gallery-nav-btn {
+            background-color: #111827;
+            border-color: #4b5563;
+            color: #e5e7eb;
+        }
+        .dark .gallery-nav-btn:hover {
+            background-color: #14B8A6;
+            border-color: #14B8A6;
+            color: #0f172a;
+        }
+        .gallery-thumbs-strip {
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            padding-bottom: 0.25rem;
+        }
+        .gallery-thumbs-strip::-webkit-scrollbar {
+            height: 5px;
+        }
+        .gallery-thumbs-strip::-webkit-scrollbar-thumb {
+            background-color: rgba(100, 116, 139, 0.45);
+            border-radius: 9999px;
+        }
+        .gallery-thumb {
+            position: relative;
+            flex: 1 0 78px;
+            aspect-ratio: 16/9;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            border: 2px solid transparent;
+            padding: 0;
+            background-color: #cbd5e1;
+            opacity: 0.65;
+            cursor: pointer;
+            transition: transform 0.2s ease, opacity 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .gallery-thumb:hover {
+            opacity: 0.95;
+            transform: translateY(-2px);
+        }
+        .gallery-thumb.active {
+            opacity: 1;
+            border-color: #1E3A8A;
+            box-shadow: 0 0 0 2px rgba(30, 58, 138, 0.22);
+        }
+        .dark .gallery-thumb.active {
+            border-color: #14B8A6;
+            box-shadow: 0 0 0 2px rgba(20, 184, 166, 0.28);
+        }
+        .gallery-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .gallery-thumb-num {
+            position: absolute;
+            bottom: 3px;
+            right: 4px;
+            background: rgba(15, 23, 42, 0.78);
+            color: #ffffff;
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 0 0.3rem;
+            border-radius: 0.25rem;
+            line-height: 1.3;
+        }
+        .lightbox-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 2.75rem;
+            height: 2.75rem;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.16);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+        .lightbox-nav-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Clinic Description Block */
+        .clinic-desc-block {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            line-height: 1.65;
+        }
+        .clinic-desc-lead {
+            font-weight: 700;
+            color: #1e293b;
+        }
+        .dark .clinic-desc-lead {
+            color: #f1f5f9;
+        }
+        .clinic-desc-list {
+            list-style: disc;
+            padding-inline-start: 1.35rem;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+        .clinic-sub-list {
+            list-style: circle;
+            padding-inline-start: 1.35rem;
+            margin-top: 0.35rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+        .clinic-exclusive-title {
+            display: inline-block;
+            align-self: flex-start;
+            font-weight: 700;
+            font-size: 0.875rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            background-color: rgba(20, 184, 166, 0.14);
+            color: #0f766e;
+            margin-top: 0.25rem;
+        }
+        .dark .clinic-exclusive-title {
+            background-color: rgba(20, 184, 166, 0.2);
+            color: #5eead4;
+        }
+        #clinic-main-image,
+        #finance-main-image {
+            object-fit: contain;
+            background-color: #f1f5f9;
+        }
+        .dark #clinic-main-image,
+        .dark #finance-main-image {
+            background-color: #0f172a;
+        }
+        @media (min-width: 1024px) {
+            .clinic-card-grid {
+                grid-template-columns: 1fr 2fr;
+                align-items: start;
+            }
+            .finance-card-grid {
+                grid-template-columns: 2fr 1fr;
+                align-items: start;
+            }
+        }
     </style>
 
     <!-- Navigation Header -->
@@ -157,13 +449,19 @@
                 Smart Loop
             </a>
             <nav class="hidden md:flex space-x-8 items-center">
-                <a href="#services" class="text-gray-600 hover:text-primary transition duration-150 font-medium dark:text-gray-300 dark:hover:text-secondary">Features</a>
-                <a href="#programs" class="text-gray-600 hover:text-primary transition duration-150 font-medium dark:text-gray-300 dark:hover:text-secondary">Programs</a>
-                <a href="#process" class="text-gray-600 hover:text-primary transition duration-150 font-medium dark:text-gray-300 dark:hover:text-secondary">Deployment</a>
-                <a href="#contact" class="text-white bg-secondary px-4 py-2 rounded-lg font-semibold hover:bg-teal-600 transition duration-150 shadow-md">Request Demo</a>
+                <a href="#programs" data-i18n="nav.programs" class="text-gray-600 hover:text-primary transition duration-150 font-medium dark:text-gray-300 dark:hover:text-secondary">Programs</a>
+                <a href="#process" data-i18n="nav.deployment" class="text-gray-600 hover:text-primary transition duration-150 font-medium dark:text-gray-300 dark:hover:text-secondary">Deployment</a>
+                <a href="#contact" data-i18n="nav.requestDemo" class="text-white bg-secondary px-4 py-2 rounded-lg font-semibold hover:bg-teal-600 transition duration-150 shadow-md">Request Demo</a>
             </nav>
 
-            <div class="flex items-center">
+            <div class="flex items-center gap-3">
+                <!-- Language Toggle Button -->
+                <button id="lang-toggle" type="button" onclick="toggleLanguage()" class="lang-toggle-btn" aria-label="Switch Language">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+                    </svg>
+                    <span id="lang-toggle-label">عربي</span>
+                </button>
                 <!-- Mobile Menu Button (Hamburger) -->
                 <button class="md:hidden text-gray-600 hover:text-primary focus:outline-none dark:text-gray-300 dark:hover:text-secondary" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
@@ -173,10 +471,9 @@
         
         <!-- Mobile Menu -->
         <div id="mobile-menu" class="hidden md:hidden shadow-lg border-t border-gray-100 dark:border-gray-800 header-bg">
-            <a href="#services" class="block px-4 py-2 text-gray-700 hover:bg-gray-50 border-b dark:text-gray-300 dark:hover:bg-dark-bg dark:border-gray-800">Features</a>
-            <a href="#programs" class="block px-4 py-2 text-gray-700 hover:bg-gray-50 border-b dark:text-gray-300 dark:hover:bg-dark-bg dark:border-gray-800">Programs</a>
-            <a href="#process" class="block px-4 py-2 text-gray-700 hover:bg-gray-50 border-b dark:text-gray-300 dark:hover:bg-dark-bg dark:border-gray-800">Deployment</a>
-            <a href="#contact" class="block px-4 py-2 text-white bg-primary text-center hover:bg-blue-800">Request Demo</a>
+            <a href="#programs" data-i18n="nav.programs" class="block px-4 py-2 text-gray-700 hover:bg-gray-50 border-b dark:text-gray-300 dark:hover:bg-dark-bg dark:border-gray-800">Programs</a>
+            <a href="#process" data-i18n="nav.deployment" class="block px-4 py-2 text-gray-700 hover:bg-gray-50 border-b dark:text-gray-300 dark:hover:bg-dark-bg dark:border-gray-800">Deployment</a>
+            <a href="#contact" data-i18n="nav.requestDemo" class="block px-4 py-2 text-white bg-primary text-center hover:bg-blue-800">Request Demo</a>
         </div>
     </header>
     <!-- Responsive Video Banner (Mobile-First Optimized) -->
@@ -226,14 +523,14 @@
                 <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl 
                            font-extrabold text-gray-900 dark:text-white 
                            leading-tight mb-6">
-                    Integrated Management Systems for Clinics, Pharmacies & Businesses
-                    <span class="text-indigo-600 dark:text-indigo-400 block sm:inline">
+                    <span data-i18n="hero.title">Integrated Management Systems for Clinics, Pharmacies &amp; Businesses</span>
+                    <span data-i18n="hero.highlight" class="text-indigo-600 dark:text-indigo-400 block mt-2">
                             4 Systems in 1
                         </span>
                     </h2>
 
                     <!-- Description -->
-                    <p class="text-sm sm:text-base md:text-lg 
+                    <p data-i18n="hero.desc" class="text-sm sm:text-base md:text-lg 
                              text-gray-700 dark:text-gray-200 
                              max-w-2xl mx-auto mb-6
                              text-center px-2">
@@ -243,7 +540,7 @@
                     <!-- Call to Action Buttons -->
                     <div class="flex flex-col sm:flex-row justify-center items-center gap-3 sm:gap-4
                                 w-full sm:w-auto">
-                        <a href="#contact" 
+                        <a href="#contact" data-i18n="hero.ctaDemo"
                            class="w-full sm:w-auto px-8 py-3 
                                   text-sm sm:text-base font-bold rounded-full 
                                   text-white bg-indigo-600 hover:bg-indigo-700 
@@ -252,19 +549,6 @@
                                   transition duration-300
                                   text-center min-w-[160px]">
                             Request a Demo
-                        </a>
-                        <a href="#services" 
-                           class="w-full sm:w-auto px-8 py-3 
-                                  text-sm sm:text-base font-bold rounded-full 
-                                  text-indigo-700 dark:text-white 
-                                  bg-white/50 hover:bg-white/60 
-                                  dark:bg-white/10 dark:hover:bg-white/20 
-                                  border border-indigo-100 dark:border-white/20 
-                                  backdrop-blur-sm shadow-lg hover:shadow-xl 
-                                  transform hover:scale-105 
-                                  transition duration-300
-                                  text-center min-w-[160px]">
-                            Explore Core Features
                         </a>
                     </div>
                 </div>
@@ -275,89 +559,23 @@
     </div>
     </section>
 
-
-    <!-- Services/Features Section -->
-    <section class="py-20 md:py-28 page-bg dark:bg-dark-bg" id="services">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-3xl font-bold text-center text-gray-900 dark:text-white sm:text-4xl mb-4">Core Capabilities</h2>
-            <p class="text-xl text-gray-500 dark:text-gray-400 text-center mb-16">What Makes Each System Unique!</p>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <!-- Service Card 1: Clinical & Patient Management (CRM/EHR) -->
-                <div class="card-hover card-bg p-8 rounded-xl shadow-lg border-t-4 border-primary dark:bg-dark-card dark:shadow-2xl">
-                    <div class="text-primary mb-4">
-                        <!-- Icon: Patient Record -->
-                        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
-                    </div>
-                    <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-3">Patient & Clinical Records</h3>
-                    <ul class="text-gray-600 dark:text-gray-400 list-disc ml-5 space-y-2">
-                        <li>Single-Screen File: All client details and history in one accessible view.</li>
-                        <li>Dental Charting: Specialized models for adult and pediatric tooth records.</li>
-                        <li>Detailed Medical History: Comprehensive records of the client's past illnesses and conditions.</li>
-                        <li>Prescription Management: Drug registration, formula saving, and direct printing.</li>
-                    </ul>
-                </div>
-
-                <!-- Service Card 2: Financial & HR (ERP/HR) -->
-                <div class="card-hover card-bg p-8 rounded-xl shadow-lg border-t-4 border-secondary dark:bg-dark-card dark:shadow-2xl">
-                    <div class="text-secondary mb-4">
-                        <!-- Icon: Finance/Money -->
-                        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
-                    </div>
-                    <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-3">Finance, Payroll & Reporting</h3>
-                    <ul class="text-gray-600 dark:text-gray-400 list-disc ml-5 space-y-2">
-                        <li>Enterprise-grade SQL database — secure, scalable, and high-performance for growing businesses.</li>
-                        <li>Unlimited user seats & granular access control — role-based permissions (Manager / Supervisor / Cashier) for secure, flexible teamwork.</li>
-                        <li>Unified invoicing engine — manage sales, returns, quotations, purchases and full invoice audits from a single dashboard.</li>
-                        <li>Advanced inventory & warehouse management — multi-warehouse support, real-time stocktakes, effortless transfers, expiry tracking, barcode support, and low-stock alerts.</li>
-                    </ul>
-                </div>
-
-                <!-- Service Card 3: Operation & Infrastructure (POS/Deployment) -->
-                <div class="card-hover card-bg p-8 rounded-xl shadow-lg border-t-4 border-yellow-500 dark:bg-dark-card dark:shadow-2xl">
-                    <div class="text-yellow-500 mb-4">
-                        <!-- Icon: Settings/Gear -->
-                        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.14-.386.376-.64.63-.824 1.144-.827 3.033-.497 4.015.653 1.018 1.182.235 2.573-1.636 2.573-.42 0-.84-.11-1.226-.328M12 21c-4.97 0-9-4.03-9-9s4.03-9 9-9 9 4.03 9 9-4.03 9-9 9z"></path></svg>
-                    </div>
-                    <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-3">Scheduling & System Integrity</h3>
-                    <ul class="text-gray-600 dark:text-gray-400 list-disc ml-5 space-y-2">
-                        <li>Advanced Scheduling: Daily and future appointment booking screen.</li>
-                        <li>Reminders: Automatic 15-minute pre-appointment notification alerts.</li>
-                        <li>Secure Backups: Scheduled local backups (up to 8 hours) and automatic backup on shutdown.</li>
-                        <li>Unlimited Users & Permissions: Supports unlimited users with customizable role-based access.</li>
-                        <li>Advanced SQL DB: Built on a robust and modern SQL database structure.</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-    
     <!-- Programs Section -->
     <section class="py-20 md:py-28 bg-gray-50 dark:bg-gray-900" id="programs">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-3xl font-bold text-center text-gray-900 dark:text-white sm:text-4xl mb-4">Part of Our Featured Software Solutions</h2>
-            <p class="text-xl text-gray-500 dark:text-gray-400 text-center mb-16">The Smart Loop system consists of a set of powerful, integrated applications, each dedicated to a core aspect of business management.</p>
+            <h2 data-i18n="programs.title" class="text-3xl font-bold text-center text-gray-900 dark:text-white sm:text-4xl mb-12">Part of Our Featured Software Solutions</h2>
             
             <div class="space-y-16">
                 <!-- Program 1 -->
-                <div class="card-bg p-8 rounded-xl shadow-xl border-l-4 border-primary dark:bg-dark-bg grid grid-cols-1 lg:grid-cols-2 gap-8">
-                    <div class="lg:order-2">
-                        <div class="screenshot-container group cursor-pointer" onclick="openLightbox('screenshot1')">
+                <div class="card-bg p-8 rounded-xl shadow-xl border-l-4 border-primary dark:bg-dark-bg grid grid-cols-1 clinic-card-grid gap-8">
+                    <div class="lg:order-2 gallery-wrapper">
+                        <div class="screenshot-container group cursor-pointer" onclick="openLightbox('clinic')">
                             <img 
-                                src="images/screenshots/crm-interfacev1.jpg"
-                                alt="Smart Client Manager Interface"
+                                id="clinic-main-image"
+                                src="images/screenshots/clinic/clinic-1.png"
+                                alt="Clinic Management System - Main Dashboard (Light Mode)"
                                 class="screenshot"
                                 loading="lazy"
-                                onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
                             />
-                            <div class="screenshot-missing flex items-center justify-center h-full text-center p-4 text-gray-500 dark:text-gray-400">
-                                <div>
-                                    <svg class="w-12 h-12 mx-auto mb-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                                    </svg>
-                                    <p>Clinical Interface Screenshot<br>Click to add image</p>
-                                </div>
-                            </div>
                             <div class="screenshot-overlay">
                                 <div class="zoom-icon">
                                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -366,33 +584,79 @@
                                 </div>
                             </div>
                         </div>
+
+                        <!-- Sub-images Strip -->
+                        <div class="gallery-strip-box">
+                            <div class="gallery-meta-bar">
+                                <div class="gallery-caption-wrap">
+                                    <span id="clinic-counter" class="gallery-counter-badge">1 / 6</span>
+                                    <span id="clinic-caption" class="gallery-caption-text">Dashboard (Light Mode)</span>
+                                </div>
+                                <div class="gallery-controls">
+                                    <button type="button" class="gallery-nav-btn" onclick="stepSlide('clinic', -1)" aria-label="Previous Screenshot">&#8249;</button>
+                                    <button type="button" class="gallery-nav-btn" onclick="stepSlide('clinic', 1)" aria-label="Next Screenshot">&#8250;</button>
+                                </div>
+                            </div>
+                            <div class="gallery-thumbs-strip" id="clinic-thumbs-strip" role="listbox" aria-label="Clinic System Screenshots">
+                                <button type="button" class="gallery-thumb active" onclick="selectSlide('clinic', 0)" aria-label="Screenshot 1">
+                                    <img src="images/screenshots/clinic/clinic-1.png" alt="Dashboard Light" loading="lazy" />
+                                    <span class="gallery-thumb-num">1</span>
+                                </button>
+                                <button type="button" class="gallery-thumb" onclick="selectSlide('clinic', 1)" aria-label="Screenshot 2">
+                                    <img src="images/screenshots/clinic/clinic-2.png" alt="Dashboard Dark" loading="lazy" />
+                                    <span class="gallery-thumb-num">2</span>
+                                </button>
+                                <button type="button" class="gallery-thumb" onclick="selectSlide('clinic', 2)" aria-label="Screenshot 3">
+                                    <img src="images/screenshots/clinic/clinic-3.png" alt="Patient Files Light" loading="lazy" />
+                                    <span class="gallery-thumb-num">3</span>
+                                </button>
+                                <button type="button" class="gallery-thumb" onclick="selectSlide('clinic', 3)" aria-label="Screenshot 4">
+                                    <img src="images/screenshots/clinic/clinic-4.png" alt="Patient Files Dark" loading="lazy" />
+                                    <span class="gallery-thumb-num">4</span>
+                                </button>
+                                <button type="button" class="gallery-thumb" onclick="selectSlide('clinic', 4)" aria-label="Screenshot 5">
+                                    <img src="images/screenshots/clinic/clinic-5.png" alt="Appointments Light" loading="lazy" />
+                                    <span class="gallery-thumb-num">5</span>
+                                </button>
+                                <button type="button" class="gallery-thumb" onclick="selectSlide('clinic', 5)" aria-label="Screenshot 6">
+                                    <img src="images/screenshots/clinic/clinic-6.png" alt="Appointments Dark" loading="lazy" />
+                                    <span class="gallery-thumb-num">6</span>
+                                </button>
+                            </div>
+                        </div>
                     </div>
                     <div class="lg:order-1">
-                        <h3 class="text-2xl font-bold text-primary mb-3">1. Clinic Management System (CRM/EHR)</h3>
-                        <p class="text-gray-600 dark:text-gray-400 mb-4">This is the front-end application used by reception and clinical staff. It handles all patient-facing tasks, including scheduling, patient check-in/out, clinical data input, dental charting, and prescription issuance. It ensures a smooth, paperless workflow for all patient interactions.</p>
-                        <span class="inline-block mt-3 bg-primary/10 text-primary text-xs font-semibold px-3 py-1 rounded-full dark:bg-primary/20">Clinical Workflow, Patient Records</span>
+                        <h3 data-i18n="programs.p1.title" class="text-2xl font-bold text-primary program1-title mb-3">1. Clinic Management System (CRM/EHR)</h3>
+                        <div data-i18n="programs.p1.desc" data-i18n-html="true" class="text-gray-600 dark:text-gray-400 mb-4 clinic-desc-block">
+                            <p class="clinic-desc-lead">One unified system to manage your entire clinic:</p>
+                            <ul class="clinic-desc-list">
+                                <li>Client profiles and full medical records.</li>
+                                <li>Visit schedules and appointment bookings.</li>
+                                <li>Clinic accounting (revenues, expenses, and settlements).</li>
+                                <li>Dedicated staff affairs and payroll module.</li>
+                                <li>Dedicated data analytics and insights module.</li>
+                            </ul>
+                            <span class="clinic-exclusive-title">Exclusive New Additions:</span>
+                            <ul class="clinic-desc-list">
+                                <li>Internal chat between clinic staff members.</li>
+                                <li>A modern, more flexible user interface.</li>
+                                <li>Dark mode for staff eye comfort during long shifts.</li>
+                            </ul>
+                        </div>
                     </div>
                 </div>
 
                 <!-- Program 2 -->
-                <div class="card-bg p-8 rounded-xl shadow-xl border-l-4 border-secondary dark:bg-dark-bg grid grid-cols-1 lg:grid-cols-2 gap-8">
-                    <div class="lg:order-1">
-                        <div class="screenshot-container group cursor-pointer" onclick="openLightbox('screenshot2')">
+                <div class="card-bg p-8 rounded-xl shadow-xl border-l-4 border-secondary dark:bg-dark-bg grid grid-cols-1 finance-card-grid gap-8">
+                    <div class="lg:order-1 gallery-wrapper">
+                        <div class="screenshot-container group cursor-pointer" onclick="openLightbox('finance')">
                             <img 
-                                src="images/screenshots/finance-dashboardv1.jpg"
-                                alt="Smart Finance Control Dashboard"
+                                id="finance-main-image"
+                                src="images/screenshots/finance/finance-1.png"
+                                alt="Accounting System - Invoices & Quotations"
                                 class="screenshot"
                                 loading="lazy"
-                                onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
                             />
-                            <div class="screenshot-missing flex items-center justify-center h-full text-center p-4 text-gray-500 dark:text-gray-400">
-                                <div>
-                                    <svg class="w-12 h-12 mx-auto mb-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                                    </svg>
-                                    <p>Financial Dashboard Screenshot<br>Click to add image</p>
-                                </div>
-                            </div>
                             <div class="screenshot-overlay">
                                 <div class="zoom-icon">
                                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -401,11 +665,88 @@
                                 </div>
                             </div>
                         </div>
+
+                        <!-- Sub-images Strip -->
+                        <div class="gallery-strip-box">
+                            <div class="gallery-meta-bar">
+                                <div class="gallery-caption-wrap">
+                                    <span id="finance-counter" class="gallery-counter-badge">1 / 8</span>
+                                    <span id="finance-caption" class="gallery-caption-text">Invoices &amp; Quotations</span>
+                                </div>
+                                <div class="gallery-controls">
+                                    <button type="button" class="gallery-nav-btn" onclick="stepSlide('finance', -1)" aria-label="Previous Screenshot">&#8249;</button>
+                                    <button type="button" class="gallery-nav-btn" onclick="stepSlide('finance', 1)" aria-label="Next Screenshot">&#8250;</button>
+                                </div>
+                            </div>
+                            <div class="gallery-thumbs-strip" id="finance-thumbs-strip" role="listbox" aria-label="Accounting System Screenshots">
+                                <button type="button" class="gallery-thumb active" onclick="selectSlide('finance', 0)" aria-label="Screenshot 1">
+                                    <img src="images/screenshots/finance/finance-1.png" alt="Invoices & Quotations" loading="lazy" />
+                                    <span class="gallery-thumb-num">1</span>
+                                </button>
+                                <button type="button" class="gallery-thumb" onclick="selectSlide('finance', 1)" aria-label="Screenshot 2">
+                                    <img src="images/screenshots/finance/finance-2.png" alt="Fast Touch POS" loading="lazy" />
+                                    <span class="gallery-thumb-num">2</span>
+                                </button>
+                                <button type="button" class="gallery-thumb" onclick="selectSlide('finance', 2)" aria-label="Screenshot 3">
+                                    <img src="images/screenshots/finance/finance-3.png" alt="Inventory & Payment Alerts" loading="lazy" />
+                                    <span class="gallery-thumb-num">3</span>
+                                </button>
+                                <button type="button" class="gallery-thumb" onclick="selectSlide('finance', 3)" aria-label="Screenshot 4">
+                                    <img src="images/screenshots/finance/finance-4.png" alt="Products & Warehouses" loading="lazy" />
+                                    <span class="gallery-thumb-num">4</span>
+                                </button>
+                                <button type="button" class="gallery-thumb" onclick="selectSlide('finance', 4)" aria-label="Screenshot 5">
+                                    <img src="images/screenshots/finance/finance-5.png" alt="Account Statement" loading="lazy" />
+                                    <span class="gallery-thumb-num">5</span>
+                                </button>
+                                <button type="button" class="gallery-thumb" onclick="selectSlide('finance', 5)" aria-label="Screenshot 6">
+                                    <img src="images/screenshots/finance/finance-6.png" alt="Profit & Loss" loading="lazy" />
+                                    <span class="gallery-thumb-num">6</span>
+                                </button>
+                                <button type="button" class="gallery-thumb" onclick="selectSlide('finance', 6)" aria-label="Screenshot 7">
+                                    <img src="images/screenshots/finance/finance-7.png" alt="Partners & Profit Distribution" loading="lazy" />
+                                    <span class="gallery-thumb-num">7</span>
+                                </button>
+                                <button type="button" class="gallery-thumb" onclick="selectSlide('finance', 7)" aria-label="Screenshot 8">
+                                    <img src="images/screenshots/finance/finance-8.png" alt="Recycle Bin" loading="lazy" />
+                                    <span class="gallery-thumb-num">8</span>
+                                </button>
+                            </div>
+                        </div>
                     </div>
                     <div class="lg:order-2">
-                        <h3 class="text-2xl font-bold text-secondary mb-3">2. Smart Finance Control (ERP)</h3>
-                        <p class="text-gray-600 dark:text-gray-400 mb-4">Dedicated to management and accounting, this powerful application provides comprehensive financial oversight. It allows for detailed profit/loss analysis, expense logging, financial closure reporting, and accounts receivable tracking to guarantee financial stability.</p>
-                        <span class="inline-block mt-3 bg-secondary/10 text-secondary text-xs font-semibold px-3 py-1 rounded-full dark:bg-secondary/20">Reporting, Auditing, Expense Control</span>
+                        <h3 data-i18n="programs.p2.title" class="text-2xl font-bold text-secondary mb-3">2. Accounting &amp; Commercial Enterprise Management System</h3>
+                        <div data-i18n="programs.p2.desc" data-i18n-html="true" class="text-gray-600 dark:text-gray-400 mb-4 clinic-desc-block">
+                            <p class="clinic-desc-lead">One unified system to manage your commercial business across any industry:</p>
+                            <ul class="clinic-desc-list">
+                                <li>Issue all types of invoices, vouchers, and account statements to track client balances.</li>
+                                <li>Instant real-time invoice profit calculation, display, and review.</li>
+                                <li>Multi-featured inventory management including:
+                                    <ul class="clinic-sub-list">
+                                        <li>Barcode support</li>
+                                        <li>Expiration date tracking</li>
+                                        <li>Real-time expiry and low-stock alerts</li>
+                                        <li>Product image attachments</li>
+                                        <li>Composite/manufactured products built from multiple items</li>
+                                        <li>Item statistics and analytics</li>
+                                        <li>Unlimited warehouses and companies</li>
+                                    </ul>
+                                </li>
+                                <li>Dedicated staff affairs module</li>
+                                <li>Dedicated collectors and distributors module</li>
+                                <li>Automatic database backups</li>
+                                <li>Per-user permissions and access settings</li>
+                                <li>Multiple cash registers / treasuries</li>
+                                <li>Shift-based workflow support</li>
+                            </ul>
+                            <span class="clinic-exclusive-title">Recently Added:</span>
+                            <ul class="clinic-desc-list">
+                                <li>Recycle bin for previously deleted invoices and items</li>
+                                <li>Multiple print templates for invoices, vouchers, and account statements</li>
+                                <li>Fast touch-friendly POS (Point of Sale) interface</li>
+                                <li>Multiple print types and sizes supported (Thermal, A4, A5)</li>
+                            </ul>
+                        </div>
                     </div>
                 </div>
 
@@ -425,7 +766,7 @@
                                     <svg class="w-12 h-12 mx-auto mb-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                                     </svg>
-                                    <p>HR Dashboard Screenshot<br>Click to add image</p>
+                                    <p data-i18n="programs.missing3">HR Dashboard Screenshot<br>Click to add image</p>
                                 </div>
                             </div>
                             <div class="screenshot-overlay">
@@ -438,9 +779,9 @@
                         </div>
                     </div>
                     <div class="lg:order-1">
-                        <h3 class="text-2xl font-bold text-yellow-500 mb-3">3. Smart People Management (HR)</h3>
-                        <p class="text-gray-600 dark:text-gray-400 mb-4">A critical human resources module that centralizes staff data, manages detailed payroll calculations (including commissions and deductions), tracks attendance, and handles user permissions. This ensures compliance and accurate staff compensation effortlessly.</p>
-                        <span class="inline-block mt-3 bg-yellow-500/10 text-yellow-500 text-xs font-semibold px-3 py-1 rounded-full dark:bg-yellow-500/20">Payroll, Commission, Role Permissions, Attendance</span>
+                        <h3 data-i18n="programs.p3.title" class="text-2xl font-bold text-yellow-500 mb-3">3. Smart People Management (HR)</h3>
+                        <p data-i18n="programs.p3.desc" class="text-gray-600 dark:text-gray-400 mb-4">A critical human resources module that centralizes staff data, manages detailed payroll calculations (including commissions and deductions), tracks attendance, and handles user permissions. This ensures compliance and accurate staff compensation effortlessly.</p>
+                        <span data-i18n="programs.p3.badge" class="inline-block mt-3 bg-yellow-500/10 text-yellow-500 text-xs font-semibold px-3 py-1 rounded-full dark:bg-yellow-500/20">Payroll, Commission, Role Permissions, Attendance</span>
                     </div>
                 </div>
             </div>
@@ -450,33 +791,33 @@
     <!-- Deployment Section -->
     <section class="py-20 md:py-28 page-bg dark:bg-dark-bg" id="process">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-3xl font-bold text-center text-gray-900 dark:text-white sm:text-4xl mb-4">Deployment Options</h2>
-            <p class="text-xl text-gray-500 dark:text-gray-400 text-center mb-16">Choose the installation method that best suits your infrastructure and security needs.</p>
+            <h2 data-i18n="process.title" class="text-3xl font-bold text-center text-gray-900 dark:text-white sm:text-4xl mb-4">Deployment Options</h2>
+            <p data-i18n="process.subtitle" class="text-xl text-gray-500 dark:text-gray-400 text-center mb-16">Choose the installation method that best suits your infrastructure and security needs.</p>
 
             <div class="flex flex-col md:flex-row gap-8">
                 
                 <!-- Deployment Option 1: Offline -->
                 <div class="flex-1 card-bg p-6 rounded-xl shadow-lg border-l-4 border-primary dark:bg-dark-card">
-                    <h3 class="text-2xl font-bold text-primary mb-2">1. Offline (Single PC/Multi-User)</h3>
-                    <p class="text-gray-600 dark:text-gray-400">Ideal for single-location use. The system is installed on one primary machine, but supports multiple users accessing it locally.</p>
+                    <h3 data-i18n="process.d1.title" class="text-2xl font-bold text-primary mb-2">1. Offline (Single PC/Multi-User)</h3>
+                    <p data-i18n="process.d1.desc" class="text-gray-600 dark:text-gray-400">Ideal for single-location use. The system is installed on one primary machine, but supports multiple users accessing it locally.</p>
                 </div>
 
                 <!-- Deployment Option 2: Local Network -->
                 <div class="flex-1 card-bg p-6 rounded-xl shadow-lg border-l-4 border-secondary dark:bg-dark-card">
-                    <h3 class="text-2xl font-bold text-secondary mb-2">2. Local Network (LAN)</h3>
-                    <p class="text-gray-600 dark:text-gray-400">The perfect solution for multi-room clinics, allowing multiple devices (PCs, laptops) within the same physical location to access and sync data seamlessly.</p>
+                    <h3 data-i18n="process.d2.title" class="text-2xl font-bold text-secondary mb-2">2. Local Network (LAN)</h3>
+                    <p data-i18n="process.d2.desc" class="text-gray-600 dark:text-gray-400">The perfect solution for multi-room clinics, allowing multiple devices (PCs, laptops) within the same physical location to access and sync data seamlessly.</p>
                 </div>
 
                 <!-- Deployment Option 3: Online (Cloud) -->
                 <div class="flex-1 card-bg p-6 rounded-xl shadow-lg border-l-4 border-yellow-500 dark:bg-dark-card">
-                    <h3 class="text-2xl font-bold text-yellow-500 mb-2">3. Online (Cloud)</h3>
-                    <p class="text-gray-600 dark:text-gray-400">Cloud-based deployment for remote access, multi-branch management, and maximum data availability from anywhere in the world.</p>
+                    <h3 data-i18n="process.d3.title" class="text-2xl font-bold text-yellow-500 mb-2">3. Online (Cloud)</h3>
+                    <p data-i18n="process.d3.desc" class="text-gray-600 dark:text-gray-400">Cloud-based deployment for remote access, multi-branch management, and maximum data availability from anywhere in the world.</p>
                 </div>
             </div>
             
             <div class="mt-12 p-8 card-bg rounded-xl shadow-lg text-center border-t-4 border-gray-400 dark:bg-dark-card dark:border-gray-700" id="integration">
-                <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">Device Integration</h3>
-                <p class="text-gray-600 dark:text-gray-400">The system supports seamless connection with external devices including printers, scanners, dedicated X-ray display screens, and attendance tracking hardware.</p>
+                <h3 data-i18n="process.integration.title" class="text-2xl font-bold text-gray-900 dark:text-white mb-2">Device Integration</h3>
+                <p data-i18n="process.integration.desc" class="text-gray-600 dark:text-gray-400">The system supports seamless connection with external devices including printers, scanners, dedicated X-ray display screens, and attendance tracking hardware.</p>
             </div>
         </div>
     </section>
@@ -484,7 +825,7 @@
     <!-- Testimonials Section -->
     <section class="py-20 md:py-28 bg-primary/10 dark:bg-dark-card/50" id="testimonials">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 class="text-3xl font-bold text-center text-gray-900 dark:text-white sm:text-4xl mb-12">Trusted by Customers</h2>
+            <h2 data-i18n="testimonials.title" class="text-3xl font-bold text-center text-gray-900 dark:text-white sm:text-4xl mb-12">Trusted by Customers</h2>
             
             <div class="card-bg p-8 md:p-12 rounded-xl shadow-2xl dark:bg-dark-card dark:shadow-3xl">
                 <!-- Testimonial Content (Dynamic via JS) -->
@@ -502,29 +843,29 @@
     <!-- Contact Section -->
     <section class="py-20 md:py-28 page-bg dark:bg-dark-bg" id="contact">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 class="text-3xl font-bold text-center text-gray-900 dark:text-white sm:text-4xl mb-4">Ready to Transform Your Business ?</h2>
-            <p class="text-xl text-gray-500 dark:text-gray-400 text-center mb-10">Fill out the form below to request a personalized demo or discuss deployment options.</p>
+            <h2 data-i18n="contact.title" class="text-3xl font-bold text-center text-gray-900 dark:text-white sm:text-4xl mb-4">Ready to Transform Your Business ?</h2>
+            <p data-i18n="contact.subtitle" class="text-xl text-gray-500 dark:text-gray-400 text-center mb-10">Fill out the form below to request a personalized demo or discuss deployment options.</p>
             
             <form action="https://formspree.io/f/mdkpgapv" method="POST" class="space-y-6 card-bg p-8 rounded-xl shadow-xl border-t-4 border-primary dark:bg-dark-card dark:shadow-2xl">
                 <div>
-                    <input type="text" name="name" placeholder="Your Name" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary dark:bg-gray-700 dark:border-gray-600 dark:text-white">
+                    <input type="text" name="name" data-i18n-placeholder="contact.name" placeholder="Your Name" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary dark:bg-gray-700 dark:border-gray-600 dark:text-white">
                 </div>
                 <div>
-                    <input type="email" name="email" placeholder="Your Email" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary dark:bg-gray-700 dark:border-gray-600 dark:text-white">
+                    <input type="email" name="email" data-i18n-placeholder="contact.email" placeholder="Your Email" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary dark:bg-gray-700 dark:border-gray-600 dark:text-white">
                 </div>
                 <div>
-                    <input type="text" name="subject" placeholder="Business Name / Subject" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary dark:bg-gray-700 dark:border-gray-600 dark:text-white">
+                    <input type="text" name="subject" data-i18n-placeholder="contact.subject" placeholder="Business Name / Subject" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary dark:bg-gray-700 dark:border-gray-600 dark:text-white">
                 </div>
                 <div>
-                    <input type="tel" name="phone" placeholder="Your Phone Number" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary dark:bg-gray-700 dark:border-gray-600 dark:text-white">
+                    <input type="tel" name="phone" data-i18n-placeholder="contact.phone" placeholder="Your Phone Number" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary dark:bg-gray-700 dark:border-gray-600 dark:text-white">
                 </div>
                 <div>
-                    <textarea name="message" rows="5" placeholder="Tell us about your business needs and preferred deployment..." required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary resize-none dark:bg-gray-700 dark:border-gray-600 dark:text-white"></textarea>
+                    <textarea name="message" rows="5" data-i18n-placeholder="contact.message" placeholder="Tell us about your business needs and preferred deployment..." required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary resize-none dark:bg-gray-700 dark:border-gray-600 dark:text-white"></textarea>
                 </div>
-                <button type="submit" class="cta-button w-full px-8 py-4 border border-transparent text-lg font-bold rounded-xl shadow-lg text-white bg-secondary hover:bg-teal-600 transition duration-150">
+                <button type="submit" data-i18n="contact.submit" class="cta-button w-full px-8 py-4 border border-transparent text-lg font-bold rounded-xl shadow-lg text-white bg-secondary hover:bg-teal-600 transition duration-150">
                     Send Request
                 </button>
-                <p class="text-sm text-gray-500 dark:text-gray-400 mt-4">
+                <p data-i18n="contact.responseNote" class="text-sm text-gray-500 dark:text-gray-400 mt-4">
                     We typically respond within 24 hours.
                 </p>
             </form>
@@ -536,7 +877,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <div class="mb-6">
                 <a href="#" class="text-3xl font-extrabold text-primary tracking-tight">Smart Loop</a>
-                <p class="mt-2 text-gray-600 dark:text-gray-400">Integrated Management Systems.</p>
+                <p data-i18n="footer.tagline" class="mt-2 text-gray-600 dark:text-gray-400">Integrated Management Systems.</p>
             </div>
             
             <div class="flex justify-center space-x-6 mb-8">
@@ -554,7 +895,7 @@
 
             <!-- Contact Information -->
             <div class="flex flex-wrap justify-center gap-8 mb-8">
-                <a href="tel:+201029395050" class="flex items-center text-gray-600 hover:text-primary dark:text-gray-400 dark:hover:text-primary transition duration-150">
+                <a href="tel:+201029395050" dir="ltr" class="flex items-center text-gray-600 hover:text-primary dark:text-gray-400 dark:hover:text-primary transition duration-150">
                     <svg class="w-6 h-6 mr-2" fill="currentColor" viewBox="0 0 24 24">
                         <path d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
                     </svg>
@@ -565,7 +906,7 @@
                     <svg class="w-6 h-6 mr-2" fill="currentColor" viewBox="0 0 24 24">
                         <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
                     </svg>
-                    Facebook
+                    <span data-i18n="footer.facebook">Facebook</span>
                 </a>
 
                 <a href="mailto:contact@smartloop.com" class="flex items-center text-gray-600 hover:text-primary dark:text-gray-400 dark:hover:text-primary transition duration-150">
@@ -578,34 +919,186 @@
             </div>
 
             <div class="border-t border-gray-200 dark:border-gray-700 pt-8">
-                <p class="text-sm text-gray-600 dark:text-gray-400">&copy; 2025 Smart Loop Solutions. All rights reserved. | Integrated Management Systems.</p>
+                <p data-i18n="footer.copyright" class="text-sm text-gray-600 dark:text-gray-400">&copy; 2025 Smart Loop Solutions. All rights reserved. | Integrated Management Systems.</p>
             </div>
         </div>
     </footer>
 
     <!-- Lightbox Modal -->
     <div id="lightbox" class="fixed inset-0 bg-black bg-opacity-90 z-50 hidden items-center justify-center p-4">
-        <button onclick="closeLightbox()" class="absolute top-4 right-4 text-white hover:text-gray-300">
+        <button onclick="closeLightbox()" class="absolute top-4 right-4 text-white hover:text-gray-300 cursor-pointer" aria-label="Close">
             <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
             </svg>
         </button>
-        <img id="lightbox-image" class="max-h-[90vh] max-w-[90vw] object-contain rounded-lg" src="" alt="Screenshot Preview" />
+        <button id="lightbox-prev" type="button" onclick="stepLightbox(-1)" class="lightbox-nav-btn hidden" style="left: 1rem;" aria-label="Previous">&#8249;</button>
+        <div class="flex flex-col items-center gap-3">
+            <img id="lightbox-image" class="object-contain rounded-lg" style="max-height: 82vh; max-width: 90vw;" src="" alt="Screenshot Preview" />
+            <p id="lightbox-caption" class="text-sm font-medium text-center" style="color: #e5e7eb;"></p>
+        </div>
+        <button id="lightbox-next" type="button" onclick="stepLightbox(1)" class="lightbox-nav-btn hidden" style="right: 1rem;" aria-label="Next">&#8250;</button>
     </div>
 
     <!-- JavaScript Logic -->
     <script>
         // Theme automatically follows system preference
         
-        // --- Testimonial Logic ---
-        const testimonials = [
-            { text: "The transition to this unified system was seamless. The accuracy in financial reports and the ease of managing doctor commissions saved us countless hours every month. Highly recommended for any growing clinic.", authorName: "Dr. Omar", authorTitle: "Dental Clinic Director, Cairo" },
-            { text: "The single-screen patient file is a game-changer; it drastically reduced our charting time and made retrieving medical history instant.", authorName: "Dr. Laila", authorTitle: "Orthodontist, Jeddah" },
-            { text: "The ability to run cloud-based operations while having robust local backup options gives us complete peace of mind and operational flexibility.", authorName: "Eng. Hany", authorTitle: "Operations Manager, Riyadh" }
-        ];
+        // --- Language & Translation Logic ---
+        const translations = {
+            en: {
+                'nav.programs': 'Programs',
+                'nav.deployment': 'Deployment',
+                'nav.requestDemo': 'Request Demo',
+                'hero.title': 'Integrated Management Systems for Clinics, Pharmacies & Businesses',
+                'hero.highlight': '4 Systems in 1',
+                'hero.desc': 'ERP + CRM + HR + POS unified into one precise, easy-to-use platform.',
+                'hero.ctaDemo': 'Request a Demo',
+                'programs.title': 'Part of Our Featured Software Solutions',
+                'programs.missing1': 'Clinical Interface Screenshot<br>Click to add image',
+                'programs.missing2': 'Financial Dashboard Screenshot<br>Click to add image',
+                'programs.missing3': 'HR Dashboard Screenshot<br>Click to add image',
+                'programs.p1.title': '1. Clinic Management System (CRM/EHR)',
+                'programs.p1.desc': '<p class="clinic-desc-lead">One unified system to manage your entire clinic:</p><ul class="clinic-desc-list"><li>Client profiles and full medical records.</li><li>Visit schedules and appointment bookings.</li><li>Clinic accounting (revenues, expenses, and settlements).</li><li>Dedicated staff affairs and payroll module.</li><li>Dedicated data analytics and insights module.</li></ul><span class="clinic-exclusive-title">Exclusive New Additions:</span><ul class="clinic-desc-list"><li>Internal chat between clinic staff members.</li><li>A modern, more flexible user interface.</li><li>Dark mode for staff eye comfort during long shifts.</li></ul>',
+                'programs.p2.title': '2. Accounting & Commercial Enterprise Management System',
+                'programs.p2.desc': '<p class="clinic-desc-lead">One unified system to manage your commercial business across any industry:</p><ul class="clinic-desc-list"><li>Issue all types of invoices, vouchers, and account statements to track client balances.</li><li>Instant real-time invoice profit calculation, display, and review.</li><li>Multi-featured inventory management including:<ul class="clinic-sub-list"><li>Barcode support</li><li>Expiration date tracking</li><li>Real-time expiry and low-stock alerts</li><li>Product image attachments</li><li>Composite/manufactured products built from multiple items</li><li>Item statistics and analytics</li><li>Unlimited warehouses and companies</li></ul></li><li>Dedicated staff affairs module</li><li>Dedicated collectors and distributors module</li><li>Automatic database backups</li><li>Per-user permissions and access settings</li><li>Multiple cash registers / treasuries</li><li>Shift-based workflow support</li></ul><span class="clinic-exclusive-title">Recently Added:</span><ul class="clinic-desc-list"><li>Recycle bin for previously deleted invoices and items</li><li>Multiple print templates for invoices, vouchers, and account statements</li><li>Fast touch-friendly POS (Point of Sale) interface</li><li>Multiple print types and sizes supported (Thermal, A4, A5)</li></ul>',
+                'programs.p3.title': '3. Smart People Management (HR)',
+                'programs.p3.desc': 'A critical human resources module that centralizes staff data, manages detailed payroll calculations (including commissions and deductions), tracks attendance, and handles user permissions. This ensures compliance and accurate staff compensation effortlessly.',
+                'programs.p3.badge': 'Payroll, Commission, Role Permissions, Attendance',
+                'process.title': 'Deployment Options',
+                'process.subtitle': 'Choose the installation method that best suits your infrastructure and security needs.',
+                'process.d1.title': '1. Offline (Single PC/Multi-User)',
+                'process.d1.desc': 'Ideal for single-location use. The system is installed on one primary machine, but supports multiple users accessing it locally.',
+                'process.d2.title': '2. Local Network (LAN)',
+                'process.d2.desc': 'The perfect solution for multi-room clinics, allowing multiple devices (PCs, laptops) within the same physical location to access and sync data seamlessly.',
+                'process.d3.title': '3. Online (Cloud)',
+                'process.d3.desc': 'Cloud-based deployment for remote access, multi-branch management, and maximum data availability from anywhere in the world.',
+                'process.integration.title': 'Device Integration',
+                'process.integration.desc': 'The system supports seamless connection with external devices including printers, scanners, dedicated X-ray display screens, and attendance tracking hardware.',
+                'testimonials.title': 'Trusted by Customers',
+                'contact.title': 'Ready to Transform Your Business ?',
+                'contact.subtitle': 'Fill out the form below to request a personalized demo or discuss deployment options.',
+                'contact.name': 'Your Name',
+                'contact.email': 'Your Email',
+                'contact.subject': 'Business Name / Subject',
+                'contact.phone': 'Your Phone Number',
+                'contact.message': 'Tell us about your business needs and preferred deployment...',
+                'contact.submit': 'Send Request',
+                'contact.responseNote': 'We typically respond within 24 hours.',
+                'footer.tagline': 'Integrated Management Systems.',
+                'footer.facebook': 'Facebook',
+                'footer.copyright': '© 2025 Smart Loop Solutions. All rights reserved. | Integrated Management Systems.'
+            },
+            ar: {
+                'nav.programs': 'البرامج',
+                'nav.deployment': 'خيارات التشغيل',
+                'nav.requestDemo': 'اطلب نسخة تجريبية',
+                'hero.title': 'أنظمة إدارة متكاملة للعيادات والصيدليات والشركات',
+                'hero.highlight': '4 أنظمة في نظام واحد',
+                'hero.desc': 'ERP + CRM + HR + POS موحدة في منصة واحدة دقيقة وسهلة الاستخدام.',
+                'hero.ctaDemo': 'اطلب عرضاً توضيحياً',
+                'programs.title': 'جانب من حلولنا البرمجية المميزة',
+                'programs.missing1': 'لقطة شاشة واجهة العيادة<br>اضغط لإضافة صورة',
+                'programs.missing2': 'لقطة شاشة لوحة المالية<br>اضغط لإضافة صورة',
+                'programs.missing3': 'لقطة شاشة الموارد البشرية<br>اضغط لإضافة صورة',
+                'programs.p1.title': '1. نظام إدارة العيادات (CRM/EHR)',
+                'programs.p1.desc': '<p class="clinic-desc-lead">نظام واحد لإدارة العيادة بالكامل:</p><ul class="clinic-desc-list"><li>بيانات العملاء وملفاتهم الطبية.</li><li>مواعيد الزيارات والحجوزات.</li><li>حسابات العيادة "إيرادات ومصاريف وتصفيات".</li><li>قسم خاص لشؤون العاملين والرواتب.</li><li>قسم خاص لتحليل البيانات.</li></ul><span class="clinic-exclusive-title">وحصرياً تم إضافة:</span><ul class="clinic-desc-list"><li>شات داخلي بين طاقم العيادة.</li><li>شكل عصري أكثر مرونة في التعامل.</li><li>الوضع الداكن لراحة العاملين لفترات طويلة.</li></ul>',
+                'programs.p2.title': '2. نظام إدارة الحسابات والمنشآت التجارية',
+                'programs.p2.desc': '<p class="clinic-desc-lead">نظام واحد يمكنك من إدارة منشأتك التجارية أياً كان نوع النشاط:</p><ul class="clinic-desc-list"><li>إصدار الفواتير بأنواعها والسندات وكشوفات الحسابات لمتابعة أرصدة العملاء.</li><li>حساب لحظي لأرباح الفواتير والعرض والاطلاع.</li><li>إدارة للمخزون بمميزات متعددة منها:<ul class="clinic-sub-list"><li>استخدام الباركود</li><li>استخدام تواريخ صلاحية</li><li>تنبيه صلاحية أو كمية لحظي</li><li>إضافة الصور للمنتجات</li><li>إضافة منتجات مصنّعة من أكثر من منتج</li><li>عرض إحصائيات الأصناف</li><li>إضافة عدد لا محدود من المخازن والشركات</li></ul></li><li>قسم خاص لشؤون العاملين</li><li>قسم خاص للمحصلين والموزعين</li><li>نسخ احتياطي تلقائي لقواعد البيانات</li><li>إعدادات صلاحيات لكل مستخدم</li><li>إتاحة أكثر من صندوق نقدية</li><li>العمل بنظام الورديات</li></ul><span class="clinic-exclusive-title">مضاف حديثاً:</span><ul class="clinic-desc-list"><li>سلة مهملات "للفواتير والعناصر السابق حذفها"</li><li>أكثر من شكل لطباعة الفواتير والسندات وكشوفات الحسابات</li><li>واجهة البيع السريع وتدعم اللمس</li><li>دعم أكثر من نوع ومقاس طباعة (Thermal, A4, A5)</li></ul>',
+                'programs.p3.title': '3. نظام إدارة شؤون الموظفين (HR)',
+                'programs.p3.desc': 'وحدة موارد بشرية محورية توحد بيانات الموظفين وتدير حسابات الرواتب التفصيلية (بما فيها العمولات والخصومات) وتتابع الحضور والانصراف وتدير صلاحيات المستخدمين بدقة وسهولة.',
+                'programs.p3.badge': 'الرواتب، العمولات، الصلاحيات، الحضور',
+                'process.title': 'خيارات التشغيل والتنصيب',
+                'process.subtitle': 'اختر طريقة التشغيل الأنسب للبنية التحتية واحتياجات الأمان لديك.',
+                'process.d1.title': '1. أوفلاين (جهاز واحد / متعدد المستخدمين)',
+                'process.d1.desc': 'مثالي للفرع الواحد؛ يُثبّت النظام على جهاز رئيسي واحد مع دعم تعدد المستخدمين محلياً.',
+                'process.d2.title': '2. شبكة محلية (LAN)',
+                'process.d2.desc': 'الحل المثالي للعيادات متعددة الغرف، حيث يتيح لعدة أجهزة داخل نفس المكان الوصول ومزامنة البيانات بسلاسة.',
+                'process.d3.title': '3. أونلاين (سحابي Cloud)',
+                'process.d3.desc': 'تشغيل سحابي للوصول عن بُعد، وإدارة الفروع المتعددة، وتوفر البيانات من أي مكان في العالم.',
+                'process.integration.title': 'التكامل مع الأجهزة الخارجية',
+                'process.integration.desc': 'يدعم النظام الربط السلس مع الأجهزة الخارجية مثل الطابعات، الماسحات الضوئية، شاشات عرض الأشعة، وأجهزة الحضور والانصراف.',
+                'testimonials.title': 'ثقة عملائنا',
+                'contact.title': 'جاهز لتطوير عملك؟',
+                'contact.subtitle': 'املأ النموذج التالي لطلب عرض توضيحي مخصص أو مناقشة خيارات التشغيل.',
+                'contact.name': 'الاسم بالكامل',
+                'contact.email': 'البريد الإلكتروني',
+                'contact.subject': 'اسم النشاط / الموضوع',
+                'contact.phone': 'رقم الهاتف',
+                'contact.message': 'أخبرنا عن احتياجات عملك وطريقة التشغيل المفضلة...',
+                'contact.submit': 'إرسال الطلب',
+                'contact.responseNote': 'نرد عادةً خلال 24 ساعة.',
+                'footer.tagline': 'أنظمة إدارة متكاملة.',
+                'footer.facebook': 'فيسبوك',
+                'footer.copyright': '© 2025 Smart Loop Solutions. جميع الحقوق محفوظة. | أنظمة إدارة متكاملة.'
+            }
+        };
 
+        const testimonialsByLang = {
+            en: [
+                { text: "The transition to this unified system was seamless. The accuracy in financial reports and the ease of managing doctor commissions saved us countless hours every month. Highly recommended for any growing clinic.", authorName: "Dr. Omar", authorTitle: "Dental Clinic Director, Cairo" },
+                { text: "The single-screen patient file is a game-changer; it drastically reduced our charting time and made retrieving medical history instant.", authorName: "Dr. Laila", authorTitle: "Orthodontist, Jeddah" },
+                { text: "The ability to run cloud-based operations while having robust local backup options gives us complete peace of mind and operational flexibility.", authorName: "Eng. Hany", authorTitle: "Operations Manager, Riyadh" }
+            ],
+            ar: [
+                { text: "كان الانتقال إلى هذا النظام الموحد سلساً للغاية. الدقة في التقارير المالية وسهولة إدارة نسب الأطباء وفّرت علينا ساعات طويلة كل شهر. أنصح به بشدة لأي عيادة نامية.", authorName: "د. عمر", authorTitle: "مدير عيادة أسنان، القاهرة" },
+                { text: "ملف المريض في شاشة واحدة غيّر طريقة عملنا بالكامل؛ قلل وقت التسجيل وجعل استرجاع التاريخ المرضي فورياً.", authorName: "د. ليلى", authorTitle: "أخصائية تقويم أسنان، جدة" },
+                { text: "إمكانية التشغيل السحابي مع وجود نسخ احتياطي محلي قوي تمنحنا راحة بال كاملة ومرونة في التشغيل.", authorName: "م. هاني", authorTitle: "مدير التشغيل، الرياض" }
+            ]
+        };
+
+        let currentLang = localStorage.getItem('smartloop-lang') || 'en';
         let currentTestimonial = 0;
 
+        function renderCurrentTestimonial() {
+            const list = testimonialsByLang[currentLang] || testimonialsByLang.en;
+            const item = list[currentTestimonial % list.length];
+            const textEl = document.getElementById('testimonial-text');
+            const nameEl = document.getElementById('testimonial-author-name');
+            const titleEl = document.getElementById('testimonial-author-title');
+            if (textEl && nameEl && titleEl) {
+                textEl.textContent = `"${item.text}"`;
+                nameEl.textContent = item.authorName;
+                titleEl.textContent = item.authorTitle;
+            }
+        }
+
+        function setLanguage(lang) {
+            currentLang = (lang === 'ar') ? 'ar' : 'en';
+            localStorage.setItem('smartloop-lang', currentLang);
+            document.documentElement.lang = currentLang;
+            document.documentElement.dir = (currentLang === 'ar') ? 'rtl' : 'ltr';
+
+            const dict = translations[currentLang];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) {
+                    if (el.hasAttribute('data-i18n-html') || dict[key].includes('<br>')) {
+                        el.innerHTML = dict[key];
+                    } else {
+                        el.textContent = dict[key];
+                    }
+                }
+            });
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (dict[key]) {
+                    el.placeholder = dict[key];
+                }
+            });
+
+            const toggleLabel = document.getElementById('lang-toggle-label');
+            if (toggleLabel) {
+                toggleLabel.textContent = (currentLang === 'ar') ? 'English' : 'عربي';
+            }
+            renderCurrentTestimonial();
+            updateAllGalleryCaptions();
+        }
+
+        function toggleLanguage() {
+            setLanguage(currentLang === 'en' ? 'ar' : 'en');
+        }
+
+        // --- Testimonial Logic ---
         function rotateTestimonial() {
             const textElement = document.getElementById('testimonial-text');
             const nameElement = document.getElementById('testimonial-author-name');
@@ -613,8 +1106,8 @@
 
             if (!textElement || !nameElement || !titleElement) return;
 
-            currentTestimonial = (currentTestimonial + 1) % testimonials.length;
-            const next = testimonials[currentTestimonial];
+            const list = testimonialsByLang[currentLang] || testimonialsByLang.en;
+            currentTestimonial = (currentTestimonial + 1) % list.length;
             
             // Fade out
             textElement.style.opacity = 0;
@@ -623,9 +1116,7 @@
             
             setTimeout(() => {
                 // Update content
-                textElement.textContent = `"${next.text}"`;
-                nameElement.textContent = next.authorName;
-                titleElement.textContent = next.authorTitle;
+                renderCurrentTestimonial();
                 
                 // Fade in
                 textElement.style.opacity = 1;
@@ -636,25 +1127,136 @@
 
 
         // --- Initialization on Load ---
-        window.onload = function() {   
-            // Set initial testimonial text
-            const initialTestimonial = testimonials[0];
-            document.getElementById('testimonial-text').textContent = `"${initialTestimonial.text}"`;
-            document.getElementById('testimonial-author-name').textContent = initialTestimonial.authorName;
-            document.getElementById('testimonial-author-title').textContent = initialTestimonial.authorTitle;
+        window.onload = function() {
+            setLanguage(currentLang);
 
             // Start rotation every 8 seconds
-            if (testimonials.length > 1) {
+            if ((testimonialsByLang[currentLang] || testimonialsByLang.en).length > 1) {
                 setInterval(rotateTestimonial, 8000); 
             }
         }
         
+        // --- Multi-Image Galleries Logic ---
+        const galleries = {
+            clinic: {
+                index: 0,
+                mainImgId: 'clinic-main-image',
+                counterId: 'clinic-counter',
+                captionId: 'clinic-caption',
+                stripSelector: '#clinic-thumbs-strip .gallery-thumb',
+                slides: [
+                    { src: 'images/screenshots/clinic/clinic-1.png', en: 'Main Dashboard (Light Mode)', ar: 'الشاشة الرئيسية (الوضع الفاتح)' },
+                    { src: 'images/screenshots/clinic/clinic-2.png', en: 'Main Dashboard (Dark Mode)', ar: 'الشاشة الرئيسية (الوضع الداكن)' },
+                    { src: 'images/screenshots/clinic/clinic-3.png', en: 'Patient Files & Visits (Light Mode)', ar: 'ملفات العملاء والزيارات (فاتح)' },
+                    { src: 'images/screenshots/clinic/clinic-4.png', en: 'Patient Files & Visits (Dark Mode)', ar: 'ملفات العملاء والزيارات (داكن)' },
+                    { src: 'images/screenshots/clinic/clinic-5.png', en: 'Appointments Schedule (Light Mode)', ar: 'مواعيد العملاء (فاتح)' },
+                    { src: 'images/screenshots/clinic/clinic-6.png', en: 'Appointments Schedule (Dark Mode)', ar: 'مواعيد العملاء (داكن)' }
+                ]
+            },
+            finance: {
+                index: 0,
+                mainImgId: 'finance-main-image',
+                counterId: 'finance-counter',
+                captionId: 'finance-caption',
+                stripSelector: '#finance-thumbs-strip .gallery-thumb',
+                slides: [
+                    { src: 'images/screenshots/finance/finance-1.png', en: 'Invoices & Quotations', ar: 'شاشة الفواتير وعروض الأسعار' },
+                    { src: 'images/screenshots/finance/finance-2.png', en: 'Fast Touch POS Interface', ar: 'واجهة البيع السريع باللمس' },
+                    { src: 'images/screenshots/finance/finance-3.png', en: 'Inventory & Payment Alerts', ar: 'تنبيهات المخزون ومواعيد السداد' },
+                    { src: 'images/screenshots/finance/finance-4.png', en: 'Products, Warehouses & Barcode', ar: 'إدارة الأصناف والمخازن والباركود' },
+                    { src: 'images/screenshots/finance/finance-5.png', en: 'Client & Supplier Account Statement', ar: 'كشف حساب العملاء والموردين' },
+                    { src: 'images/screenshots/finance/finance-6.png', en: 'Profit, Loss & Financial Position', ar: 'الأرباح والخسائر والمركز المالي' },
+                    { src: 'images/screenshots/finance/finance-7.png', en: 'Partners & Profit Distribution', ar: 'كشوف حسابات الشركاء وتوزيع الأرباح' },
+                    { src: 'images/screenshots/finance/finance-8.png', en: 'Recycle Bin — Invoice Recovery', ar: 'سلة المحذوفات — استرجاع الفواتير' }
+                ]
+            }
+        };
+        let activeLightboxGalleryId = null;
+
+        function updateGalleryCaption(galleryId) {
+            const gallery = galleries[galleryId];
+            if (!gallery) return;
+            const slide = gallery.slides[gallery.index];
+            const caption = currentLang === 'ar' ? slide.ar : slide.en;
+            const counterEl = document.getElementById(gallery.counterId);
+            const captionEl = document.getElementById(gallery.captionId);
+            if (counterEl) counterEl.textContent = `${gallery.index + 1} / ${gallery.slides.length}`;
+            if (captionEl) captionEl.textContent = caption;
+            if (activeLightboxGalleryId === galleryId) {
+                const lbCaption = document.getElementById('lightbox-caption');
+                if (lbCaption) lbCaption.textContent = `${gallery.index + 1} / ${gallery.slides.length} — ${caption}`;
+            }
+        }
+
+        function updateAllGalleryCaptions() {
+            Object.keys(galleries).forEach(updateGalleryCaption);
+        }
+
+        function selectSlide(galleryId, index) {
+            const gallery = galleries[galleryId];
+            if (!gallery) return;
+            gallery.index = (index + gallery.slides.length) % gallery.slides.length;
+            const slide = gallery.slides[gallery.index];
+            const mainImg = document.getElementById(gallery.mainImgId);
+            if (mainImg) {
+                mainImg.src = slide.src;
+                mainImg.alt = currentLang === 'ar' ? slide.ar : slide.en;
+            }
+            document.querySelectorAll(gallery.stripSelector).forEach((btn, idx) => {
+                btn.classList.toggle('active', idx === gallery.index);
+            });
+            updateGalleryCaption(galleryId);
+        }
+
+        function stepSlide(galleryId, delta, syncLightbox = false) {
+            const gallery = galleries[galleryId];
+            if (!gallery) return;
+            selectSlide(galleryId, gallery.index + delta);
+            if (syncLightbox && activeLightboxGalleryId === galleryId) {
+                const slide = gallery.slides[gallery.index];
+                const lbImg = document.getElementById('lightbox-image');
+                if (lbImg) {
+                    lbImg.src = slide.src;
+                    lbImg.alt = currentLang === 'ar' ? slide.ar : slide.en;
+                }
+            }
+        }
+
+        function stepLightbox(delta) {
+            if (activeLightboxGalleryId) {
+                stepSlide(activeLightboxGalleryId, delta, true);
+            }
+        }
+
         // --- Screenshot Lightbox ---
         function openLightbox(id) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-image');
+            const prevBtn = document.getElementById('lightbox-prev');
+            const nextBtn = document.getElementById('lightbox-next');
+            const lbCaption = document.getElementById('lightbox-caption');
+
+            if (galleries[id]) {
+                const gallery = galleries[id];
+                const slide = gallery.slides[gallery.index];
+                activeLightboxGalleryId = id;
+                lightboxImg.src = slide.src;
+                lightboxImg.alt = currentLang === 'ar' ? slide.ar : slide.en;
+                prevBtn?.classList.remove('hidden');
+                nextBtn?.classList.remove('hidden');
+                updateGalleryCaption(id);
+                lightbox.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+                return;
+            }
+
+            activeLightboxGalleryId = null;
+            prevBtn?.classList.add('hidden');
+            nextBtn?.classList.add('hidden');
+            if (lbCaption) lbCaption.textContent = '';
+
             const img = document.querySelector(`[onclick="openLightbox('${id}')"] img`);
             if (img && !img.style.display) { // Only open if image exists and is visible
-                const lightbox = document.getElementById('lightbox');
-                const lightboxImg = document.getElementById('lightbox-image');
                 lightboxImg.src = img.src;
                 lightboxImg.alt = img.alt;
                 lightbox.style.display = 'flex';
@@ -664,14 +1266,19 @@
         }
 
         function closeLightbox() {
+            activeLightboxGalleryId = null;
             document.getElementById('lightbox').style.display = 'none';
             document.body.style.overflow = '';
         }
 
-        // Close lightbox on escape key
+        // Lightbox keyboard navigation & Escape
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 closeLightbox();
+            } else if (activeLightboxGalleryId && e.key === 'ArrowRight') {
+                stepLightbox(1);
+            } else if (activeLightboxGalleryId && e.key === 'ArrowLeft') {
+                stepLightbox(-1);
             }
         });
 
