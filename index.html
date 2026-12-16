@@ -426,6 +426,10 @@
             object-fit: contain;
             background-color: #f1f5f9;
         }
+        #web-main-image {
+            object-fit: contain;
+            background-color: #0d0d0d;
+        }
         .dark #clinic-main-image,
         .dark #finance-main-image {
             background-color: #0f172a;
@@ -755,8 +759,9 @@
                     <div class="lg:order-2">
                         <div class="screenshot-container group cursor-pointer" onclick="openLightbox('screenshot3')">
                             <img 
-                                src="images/screenshots/hr-dashboard.jpg" 
-                                alt="Smart People Management Dashboard"
+                                id="web-main-image"
+                                src="images/screenshots/web-ecommerce.png" 
+                                alt="Websites & E-Commerce Stores Showcase"
                                 class="screenshot"
                                 loading="lazy"
                                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
@@ -766,7 +771,7 @@
                                     <svg class="w-12 h-12 mx-auto mb-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                                     </svg>
-                                    <p data-i18n="programs.missing3">HR Dashboard Screenshot<br>Click to add image</p>
+                                    <p data-i18n="programs.missing3">Web &amp; E-Commerce Showcase<br>Click to add image</p>
                                 </div>
                             </div>
                             <div class="screenshot-overlay">
@@ -779,9 +784,9 @@
                         </div>
                     </div>
                     <div class="lg:order-1">
-                        <h3 data-i18n="programs.p3.title" class="text-2xl font-bold text-yellow-500 mb-3">3. Smart People Management (HR)</h3>
-                        <p data-i18n="programs.p3.desc" class="text-gray-600 dark:text-gray-400 mb-4">A critical human resources module that centralizes staff data, manages detailed payroll calculations (including commissions and deductions), tracks attendance, and handles user permissions. This ensures compliance and accurate staff compensation effortlessly.</p>
-                        <span data-i18n="programs.p3.badge" class="inline-block mt-3 bg-yellow-500/10 text-yellow-500 text-xs font-semibold px-3 py-1 rounded-full dark:bg-yellow-500/20">Payroll, Commission, Role Permissions, Attendance</span>
+                        <h3 data-i18n="programs.p3.title" class="text-2xl font-bold text-yellow-500 mb-3">3. Websites &amp; E-Commerce Stores Development</h3>
+                        <p data-i18n="programs.p3.desc" class="text-gray-600 dark:text-gray-400 mb-4">We design and develop modern corporate websites and full-featured e-commerce stores with a distinctive visual identity and a fast, mobile-first responsive experience. Showcase your products and categories seamlessly with shopping cart and checkout flows, payment and shipping integrations, social links, and an intuitive admin dashboard ready to integrate with your accounting and inventory systems.</p>
+                        <span data-i18n="programs.p3.badge" class="inline-block mt-3 bg-yellow-500/10 text-yellow-500 text-xs font-semibold px-3 py-1 rounded-full dark:bg-yellow-500/20">Corporate Websites, E-Commerce, Mobile-First Design, Online Payments, Admin Dashboard</span>
                     </div>
                 </div>
             </div>
@@ -822,8 +827,8 @@
         </div>
     </section>
     
-    <!-- Testimonials Section -->
-    <section class="py-20 md:py-28 bg-primary/10 dark:bg-dark-card/50" id="testimonials">
+    <!-- Testimonials Section (temporarily hidden and paused for future editing) -->
+    <section class="hidden py-20 md:py-28 bg-primary/10 dark:bg-dark-card/50" id="testimonials" aria-hidden="true">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <h2 data-i18n="testimonials.title" class="text-3xl font-bold text-center text-gray-900 dark:text-white sm:text-4xl mb-12">Trusted by Customers</h2>
             
@@ -919,7 +924,7 @@
             </div>
 
             <div class="border-t border-gray-200 dark:border-gray-700 pt-8">
-                <p data-i18n="footer.copyright" class="text-sm text-gray-600 dark:text-gray-400">&copy; 2025 Smart Loop Solutions. All rights reserved. | Integrated Management Systems.</p>
+                <p data-i18n="footer.copyright" class="text-sm text-gray-600 dark:text-gray-400">&copy; 2027 Smart Loop Solutions. All rights reserved. | Integrated Management Systems.</p>
             </div>
         </div>
     </footer>
@@ -956,14 +961,14 @@
                 'programs.title': 'Part of Our Featured Software Solutions',
                 'programs.missing1': 'Clinical Interface Screenshot<br>Click to add image',
                 'programs.missing2': 'Financial Dashboard Screenshot<br>Click to add image',
-                'programs.missing3': 'HR Dashboard Screenshot<br>Click to add image',
+                'programs.missing3': 'Web & E-Commerce Showcase<br>Click to add image',
                 'programs.p1.title': '1. Clinic Management System (CRM/EHR)',
                 'programs.p1.desc': '<p class="clinic-desc-lead">One unified system to manage your entire clinic:</p><ul class="clinic-desc-list"><li>Client profiles and full medical records.</li><li>Visit schedules and appointment bookings.</li><li>Clinic accounting (revenues, expenses, and settlements).</li><li>Dedicated staff affairs and payroll module.</li><li>Dedicated data analytics and insights module.</li></ul><span class="clinic-exclusive-title">Exclusive New Additions:</span><ul class="clinic-desc-list"><li>Internal chat between clinic staff members.</li><li>A modern, more flexible user interface.</li><li>Dark mode for staff eye comfort during long shifts.</li></ul>',
                 'programs.p2.title': '2. Accounting & Commercial Enterprise Management System',
                 'programs.p2.desc': '<p class="clinic-desc-lead">One unified system to manage your commercial business across any industry:</p><ul class="clinic-desc-list"><li>Issue all types of invoices, vouchers, and account statements to track client balances.</li><li>Instant real-time invoice profit calculation, display, and review.</li><li>Multi-featured inventory management including:<ul class="clinic-sub-list"><li>Barcode support</li><li>Expiration date tracking</li><li>Real-time expiry and low-stock alerts</li><li>Product image attachments</li><li>Composite/manufactured products built from multiple items</li><li>Item statistics and analytics</li><li>Unlimited warehouses and companies</li></ul></li><li>Dedicated staff affairs module</li><li>Dedicated collectors and distributors module</li><li>Automatic database backups</li><li>Per-user permissions and access settings</li><li>Multiple cash registers / treasuries</li><li>Shift-based workflow support</li></ul><span class="clinic-exclusive-title">Recently Added:</span><ul class="clinic-desc-list"><li>Recycle bin for previously deleted invoices and items</li><li>Multiple print templates for invoices, vouchers, and account statements</li><li>Fast touch-friendly POS (Point of Sale) interface</li><li>Multiple print types and sizes supported (Thermal, A4, A5)</li></ul>',
-                'programs.p3.title': '3. Smart People Management (HR)',
-                'programs.p3.desc': 'A critical human resources module that centralizes staff data, manages detailed payroll calculations (including commissions and deductions), tracks attendance, and handles user permissions. This ensures compliance and accurate staff compensation effortlessly.',
-                'programs.p3.badge': 'Payroll, Commission, Role Permissions, Attendance',
+                'programs.p3.title': '3. Websites & E-Commerce Stores Development',
+                'programs.p3.desc': 'We design and develop modern corporate websites and full-featured e-commerce stores with a distinctive visual identity and a fast, mobile-first responsive experience. Showcase your products and categories seamlessly with shopping cart and checkout flows, payment and shipping integrations, social links, and an intuitive admin dashboard ready to integrate with your accounting and inventory systems.',
+                'programs.p3.badge': 'Corporate Websites, E-Commerce, Mobile-First Design, Online Payments, Admin Dashboard',
                 'process.title': 'Deployment Options',
                 'process.subtitle': 'Choose the installation method that best suits your infrastructure and security needs.',
                 'process.d1.title': '1. Offline (Single PC/Multi-User)',
@@ -986,7 +991,7 @@
                 'contact.responseNote': 'We typically respond within 24 hours.',
                 'footer.tagline': 'Integrated Management Systems.',
                 'footer.facebook': 'Facebook',
-                'footer.copyright': '© 2025 Smart Loop Solutions. All rights reserved. | Integrated Management Systems.'
+                'footer.copyright': '© 2027 Smart Loop Solutions. All rights reserved. | Integrated Management Systems.'
             },
             ar: {
                 'nav.programs': 'البرامج',
@@ -999,14 +1004,14 @@
                 'programs.title': 'جانب من حلولنا البرمجية المميزة',
                 'programs.missing1': 'لقطة شاشة واجهة العيادة<br>اضغط لإضافة صورة',
                 'programs.missing2': 'لقطة شاشة لوحة المالية<br>اضغط لإضافة صورة',
-                'programs.missing3': 'لقطة شاشة الموارد البشرية<br>اضغط لإضافة صورة',
+                'programs.missing3': 'لقطة شاشة لمواقع الويب والمتاجر الإلكترونية<br>اضغط لإضافة صورة',
                 'programs.p1.title': '1. نظام إدارة العيادات (CRM/EHR)',
                 'programs.p1.desc': '<p class="clinic-desc-lead">نظام واحد لإدارة العيادة بالكامل:</p><ul class="clinic-desc-list"><li>بيانات العملاء وملفاتهم الطبية.</li><li>مواعيد الزيارات والحجوزات.</li><li>حسابات العيادة "إيرادات ومصاريف وتصفيات".</li><li>قسم خاص لشؤون العاملين والرواتب.</li><li>قسم خاص لتحليل البيانات.</li></ul><span class="clinic-exclusive-title">وحصرياً تم إضافة:</span><ul class="clinic-desc-list"><li>شات داخلي بين طاقم العيادة.</li><li>شكل عصري أكثر مرونة في التعامل.</li><li>الوضع الداكن لراحة العاملين لفترات طويلة.</li></ul>',
                 'programs.p2.title': '2. نظام إدارة الحسابات والمنشآت التجارية',
                 'programs.p2.desc': '<p class="clinic-desc-lead">نظام واحد يمكنك من إدارة منشأتك التجارية أياً كان نوع النشاط:</p><ul class="clinic-desc-list"><li>إصدار الفواتير بأنواعها والسندات وكشوفات الحسابات لمتابعة أرصدة العملاء.</li><li>حساب لحظي لأرباح الفواتير والعرض والاطلاع.</li><li>إدارة للمخزون بمميزات متعددة منها:<ul class="clinic-sub-list"><li>استخدام الباركود</li><li>استخدام تواريخ صلاحية</li><li>تنبيه صلاحية أو كمية لحظي</li><li>إضافة الصور للمنتجات</li><li>إضافة منتجات مصنّعة من أكثر من منتج</li><li>عرض إحصائيات الأصناف</li><li>إضافة عدد لا محدود من المخازن والشركات</li></ul></li><li>قسم خاص لشؤون العاملين</li><li>قسم خاص للمحصلين والموزعين</li><li>نسخ احتياطي تلقائي لقواعد البيانات</li><li>إعدادات صلاحيات لكل مستخدم</li><li>إتاحة أكثر من صندوق نقدية</li><li>العمل بنظام الورديات</li></ul><span class="clinic-exclusive-title">مضاف حديثاً:</span><ul class="clinic-desc-list"><li>سلة مهملات "للفواتير والعناصر السابق حذفها"</li><li>أكثر من شكل لطباعة الفواتير والسندات وكشوفات الحسابات</li><li>واجهة البيع السريع وتدعم اللمس</li><li>دعم أكثر من نوع ومقاس طباعة (Thermal, A4, A5)</li></ul>',
-                'programs.p3.title': '3. نظام إدارة شؤون الموظفين (HR)',
-                'programs.p3.desc': 'وحدة موارد بشرية محورية توحد بيانات الموظفين وتدير حسابات الرواتب التفصيلية (بما فيها العمولات والخصومات) وتتابع الحضور والانصراف وتدير صلاحيات المستخدمين بدقة وسهولة.',
-                'programs.p3.badge': 'الرواتب، العمولات، الصلاحيات، الحضور',
+                'programs.p3.title': '3. تصميم وتطوير مواقع الويب والمتاجر الإلكترونية',
+                'programs.p3.desc': 'نصمم ونطور مواقع ويب احترافية ومتاجر إلكترونية متكاملة بهوية بصرية عصرية وتجربة تصفح سريعة ومتجاوبة مع الهواتف وكافة الشاشات. يشمل ذلك عرض المنتجات والأقسام باحترافية، وسلة التسوق وإتمام الطلبات، والربط مع بوابات الدفع والشحن وحسابات التواصل، مع لوحة تحكم سهلة لإدارة المحتوى والمبيعات وإمكانية الربط مع أنظمة الحسابات والمخزون.',
+                'programs.p3.badge': 'مواقع تعريفية، متاجر إلكترونية، تصميم متجاوب، الدفع الإلكتروني، لوحة تحكم',
                 'process.title': 'خيارات التشغيل والتنصيب',
                 'process.subtitle': 'اختر طريقة التشغيل الأنسب للبنية التحتية واحتياجات الأمان لديك.',
                 'process.d1.title': '1. أوفلاين (جهاز واحد / متعدد المستخدمين)',
@@ -1029,7 +1034,7 @@
                 'contact.responseNote': 'نرد عادةً خلال 24 ساعة.',
                 'footer.tagline': 'أنظمة إدارة متكاملة.',
                 'footer.facebook': 'فيسبوك',
-                'footer.copyright': '© 2025 Smart Loop Solutions. جميع الحقوق محفوظة. | أنظمة إدارة متكاملة.'
+                'footer.copyright': '© 2027 Smart Loop Solutions. جميع الحقوق محفوظة. | أنظمة إدارة متكاملة.'
             }
         };
 
@@ -1048,8 +1053,10 @@
 
         let currentLang = localStorage.getItem('smartloop-lang') || 'en';
         let currentTestimonial = 0;
+        const testimonialsEnabled = false;
 
         function renderCurrentTestimonial() {
+            if (!testimonialsEnabled) return;
             const list = testimonialsByLang[currentLang] || testimonialsByLang.en;
             const item = list[currentTestimonial % list.length];
             const textEl = document.getElementById('testimonial-text');
@@ -1100,6 +1107,7 @@
 
         // --- Testimonial Logic ---
         function rotateTestimonial() {
+            if (!testimonialsEnabled) return;
             const textElement = document.getElementById('testimonial-text');
             const nameElement = document.getElementById('testimonial-author-name');
             const titleElement = document.getElementById('testimonial-author-title');
@@ -1131,7 +1139,7 @@
             setLanguage(currentLang);
 
             // Start rotation every 8 seconds
-            if ((testimonialsByLang[currentLang] || testimonialsByLang.en).length > 1) {
+            if (testimonialsEnabled && (testimonialsByLang[currentLang] || testimonialsByLang.en).length > 1) {
                 setInterval(rotateTestimonial, 8000); 
             }
         }
