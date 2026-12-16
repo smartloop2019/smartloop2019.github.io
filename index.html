@@ -31,7 +31,7 @@
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="build-time" content="2026-12-16T18:30:00Z">
+    <meta name="build-time" content="2026-12-16T18:45:00Z">
     <title>Smart Loop</title>
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
     <link href="./dist/output.css" rel="stylesheet">
@@ -432,8 +432,11 @@
             background-color: #f1f5f9;
         }
         #web-main-image {
-            object-fit: contain;
-            background-color: #0d0d0d;
+            object-fit: cover;
+            object-position: center;
+        }
+        .web-screenshot-container {
+            aspect-ratio: 23 / 15;
         }
         .dark #clinic-main-image,
         .dark #finance-main-image {
@@ -754,9 +757,9 @@
                 </div>
 
                 <!-- Program 3 -->
-                <div class="card-bg p-8 rounded-xl shadow-xl border-l-4 border-yellow-500 dark:bg-dark-bg grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="card-bg p-8 rounded-xl shadow-xl border-l-4 border-yellow-500 dark:bg-dark-bg grid grid-cols-1 clinic-card-grid gap-8">
                     <div class="lg:order-2">
-                        <div class="screenshot-container group cursor-pointer" onclick="openLightbox('screenshot3')">
+                        <div class="screenshot-container web-screenshot-container group cursor-pointer" onclick="openLightbox('screenshot3')">
                             <img 
                                 id="web-main-image"
                                 src="images/screenshots/web-ecommerce.png" 
